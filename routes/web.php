@@ -16,7 +16,16 @@ use App\Http\Controllers\{AuthSanctum\AuthController,
     PostController,
     PostCategoryController
 };
+use App\Http\Controllers\Front\HomeController as FrontHomeController;
+use App\Http\Controllers\Front\PageController;
 
+// FRONT ROUTES
+Route::middleware([])->group(function () {
+    Route::get('/',         [FrontHomeController::class, 'index']);
+    Route::get('/about',    [PageController::class, 'about']);
+    Route::get('/contact',  [PageController::class, 'contact']);
+});
+// END FRONT ROUTES
 
 Route::post('/login', [AuthController::class, 'login']);
 /** TEST LOGIN */
@@ -38,7 +47,6 @@ Route::middleware(['auth:sanctum', 'permission:manage products'])->group(functio
 Route::middleware(['auth:sanctum', 'role_or_permission:Admin|manage leads'])->group(function () {
 //    Route::get('/leads', ...);
 });
-
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
